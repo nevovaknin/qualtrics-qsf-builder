@@ -28,20 +28,27 @@ it.
 
 ## Getting started
 
-You need Python 3.8 or newer. Nothing else to install.
+1. Add the skill to Claude. In Claude Code, clone this repo into your skills folder:
+   `git clone https://github.com/nevovaknin/qualtrics-qsf-builder ~/.claude/skills/qualtrics-qsf-builder`.
+   In the Claude app, download the repo as a ZIP and upload it under Settings,
+   Capabilities, Skills.
+2. Give Claude your protocol (or methods section, or list of measures) and ask it to
+   build a Qualtrics survey.
+3. Import the `.qsf` it gives you into Qualtrics (Create project, Survey, Import a QSF
+   file), preview every path, and fill in the placeholders listed in the report.
 
-1. Make a template: a small Qualtrics survey with one question of each type you need,
-   exported as `.qsf`. See `templates/README.md`. It takes about five minutes.
-2. Ask Claude to build your survey with this skill, and give it your material and the
-   template.
-3. Import the `.qsf` into Qualtrics, preview every path, and fill in the placeholders
-   listed in the report.
+That's it. A template with every supported question type is included, so you don't need
+to prepare anything. If you have an export of an earlier survey from your own account,
+you can give it to Claude as well, and it will copy your account's settings from it.
 
-To build one of the examples yourself:
+Claude needs to be able to run code (Claude Code, or the Claude app with code execution
+turned on). The scripts need Python 3.8 or newer and nothing else.
+
+To run the scripts yourself, without Claude:
 
 ```sh
 python3 scripts/build_qsf.py examples/basic_en/spec.json \
-    --template templates/template.qsf --out /tmp/survey.qsf
+    --template templates/template.qsf --out survey.qsf
 ```
 
 ## What's in the repo

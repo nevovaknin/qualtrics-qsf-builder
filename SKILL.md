@@ -87,7 +87,7 @@ loops, display logic, random order and the other less common features see
 ## 3. Build and check
 
 ```
-python3 scripts/build_qsf.py spec.json --template EXPORT.qsf --out OUT/survey.qsf
+python3 scripts/build_qsf.py spec.json --template templates/template.qsf --out OUT/survey.qsf
 ```
 
 - Exit 0: built, all checks passed. Exit 1: built, but the self-checks found errors
@@ -107,9 +107,10 @@ python3 scripts/build_qsf.py spec.json --template EXPORT.qsf --out OUT/survey.qs
   feature that would stop a conversion. Run it first and tell the user what cannot be
   carried over before converting.
 
-If the template lacks a type, do not work around it (for example by changing the
-`Selector` of another type). Ask the user to add that type to the template survey and
-export again.
+If the user's own template lacks a type, add the bundled one as a second template
+(`--template THEIRS.qsf --template templates/template.qsf`): the first file supplies the
+survey settings, and each question type comes from the first file that has it. Never work
+around a missing type by changing the `Selector` of another type.
 
 ## 4. Self-checks (run by the scripts)
 

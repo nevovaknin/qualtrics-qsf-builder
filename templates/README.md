@@ -1,10 +1,14 @@
 # Template exports
 
 `build_qsf.py` never writes a question payload from memory. It copies each question
-from a template: a `.qsf` file exported from Qualtrics. This folder explains how to
-get one and what the bundled file is.
+from a template: a `.qsf` file exported from Qualtrics. This folder has a ready one,
+`template.qsf`, which is all you need. The rest of this page explains where it came
+from and how to make your own if you want to.
 
-## Get your own template (recommended, 5 minutes)
+## Your own template (optional)
+
+The bundled `template.qsf` (below) covers every question type, so this is only worth
+doing if you want your survey to start from your own account's settings.
 
 1. In Qualtrics, create a new empty survey.
 2. Add one question of each type your study needs. The full set the builder knows:
