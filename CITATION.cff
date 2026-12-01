@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "qualtrics-qsf-builder: building importable Qualtrics surveys from study descriptions"
+type: software
+authors:
+  - family-names: "Vaknin"
+    given-names: "Nevo"
+license: MIT
+version: "0.1.0"
+abstract: >-
+  A Claude skill and a set of Python scripts that turn a study protocol, methods
+  section or list of measures into a Qualtrics survey file (.qsf), by copying the
+  structure of a real Qualtrics export and checking the result.
+keywords:
+  - Qualtrics
+  - survey
+  - psychology
+  - research software

@@ -1,0 +1,323 @@
+{
+ "spec_version": 1,
+ "survey": {
+  "name": "Feature showcase (synthetic, English)",
+  "language": "EN",
+  "options": {
+   "back_button": false,
+   "progress_bar": "Text",
+   "anonymize": true,
+   "next_button": "Next"
+  }
+ },
+ "embedded_data": [
+  "pid",
+  "product"
+ ],
+ "notes": [
+  "Synthetic example that shows the less common features. The text is invented and is not a validated instrument."
+ ],
+ "blocks": [
+  {
+   "id": "intro",
+   "label": "Intro",
+   "items": [
+    {
+     "type": "text",
+     "tag": "welcome",
+     "text": "In this short study you will answer a few questions about shopping and rate one product."
+    },
+    {
+     "type": "single",
+     "tag": "consent",
+     "required": true,
+     "text": "Do you agree to take part?",
+     "choices": [
+      "I agree",
+      "I do not agree"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "habits",
+   "label": "Shopping habits",
+   "items": [
+    {
+     "type": "multi",
+     "tag": "shops",
+     "required": true,
+     "text": "Where did you shop in the last month? Choose all that apply.",
+     "choices": [
+      "Supermarket",
+      "Online",
+      "Local market",
+      {
+       "text": "None of these",
+       "exclusive": true
+      }
+     ]
+    },
+    {
+     "page_break": true
+    },
+    {
+     "type": "single",
+     "tag": "online_freq",
+     "text": "How often do you shop online?",
+     "show_if": {
+      "question": "shops",
+      "choice": 2
+     },
+     "choices": [
+      "Every day",
+      "Every week",
+      "Every month",
+      "Less often"
+     ],
+     "values": [
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "type": "single",
+     "tag": "fav_store",
+     "text": "Which kind of store do you like most?",
+     "choices": [
+      "Large chains",
+      "Small shops",
+      "Online stores",
+      {
+       "text": "Other (please specify)",
+       "other_text": true
+      }
+     ],
+     "randomize_choices": {
+      "fixed": [
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "label": "Product rating (one random product)",
+   "loop": {
+    "rows": [
+     [
+      "a reusable water bottle",
+      "bottle"
+     ],
+     [
+      "a pair of running shoes",
+      "shoes"
+     ],
+     [
+      "a desk lamp",
+      "lamp"
+     ]
+    ],
+    "random_subset": 1
+   },
+   "items": [
+    {
+     "type": "sliders",
+     "tag": "appeal",
+     "text": "How appealing is {{loop:1}} to you?",
+     "anchors": [
+      "Not at all",
+      "Very much"
+     ],
+     "min": 0,
+     "max": 100
+    }
+   ]
+  },
+  {
+   "id": "reflect",
+   "label": "Reflection (at least 60 seconds)",
+   "items": [
+    {
+     "type": "essay",
+     "tag": "reflection",
+     "required": "request",
+     "text": "Write a few sentences about the last product you bought and why you chose it."
+    },
+    {
+     "type": "timer",
+     "tag": "reflection_timer",
+     "min_seconds": 60
+    }
+   ]
+  },
+  {
+   "id": "attitudes",
+   "label": "Attitudes (random order)",
+   "randomize_questions": true,
+   "items": [
+    {
+     "type": "matrix",
+     "tag": "price_att",
+     "text": "How much do you agree?",
+     "items": [
+      "Price matters more than brand.",
+      "I compare prices before buying."
+     ],
+     "item_tags": [
+      "price_vs_brand",
+      "compare_prices"
+     ],
+     "scale": [
+      "Disagree",
+      "Neutral",
+      "Agree"
+     ],
+     "values": [
+      -1,
+      0,
+      1
+     ]
+    },
+    {
+     "type": "matrix",
+     "tag": "eco_att",
+     "text": "How much do you agree?",
+     "items": [
+      "I prefer products with less packaging.",
+      "I repair things before I replace them."
+     ],
+     "item_tags": [
+      "less_packaging",
+      "repair_first"
+     ],
+     "scale": [
+      "Disagree",
+      "Neutral",
+      "Agree"
+     ],
+     "values": [
+      -1,
+      0,
+      1
+     ],
+     "randomize_choices": true
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "label": "Follow-up",
+   "items": [
+    {
+     "type": "short_text",
+     "tag": "email",
+     "text": "If you want the results, leave your email address (optional).",
+     "validation": {
+      "email": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "thanks",
+   "label": "Thanks",
+   "items": [
+    {
+     "type": "text",
+     "tag": "thanks",
+     "text": "Thank you. Questions about this study: [[TODO: contact details]]."
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "set": {
+    "pid": null,
+    "product": null
+   }
+  },
+  {
+   "block": "intro"
+  },
+  {
+   "if": {
+    "question": "consent",
+    "choice": 2
+   },
+   "then": [
+    {
+     "end": "default"
+    }
+   ],
+   "description": "End without consent"
+  },
+  {
+   "block": "habits"
+  },
+  {
+   "block": "products"
+  },
+  {
+   "if": {
+    "question": "appeal",
+    "displayed_in_row": 1
+   },
+   "then": [
+    {
+     "set": {
+      "product": "bottle"
+     }
+    }
+   ],
+   "description": "Record the product shown: bottle"
+  },
+  {
+   "if": {
+    "question": "appeal",
+    "displayed_in_row": 2
+   },
+   "then": [
+    {
+     "set": {
+      "product": "shoes"
+     }
+    }
+   ],
+   "description": "Record the product shown: shoes"
+  },
+  {
+   "if": {
+    "question": "appeal",
+    "displayed_in_row": 3
+   },
+   "then": [
+    {
+     "set": {
+      "product": "lamp"
+     }
+    }
+   ],
+   "description": "Record the product shown: lamp"
+  },
+  {
+   "block": "reflect"
+  },
+  {
+   "block": "attitudes"
+  },
+  {
+   "block": "contact"
+  },
+  {
+   "block": "thanks"
+  },
+  {
+   "end": "default"
+  }
+ ]
+}

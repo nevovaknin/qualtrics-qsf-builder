@@ -1,0 +1,269 @@
+{
+ "spec_version": 1,
+ "survey": {
+  "name": "دراسة تجريبية (مثال اصطناعي)",
+  "language": "AR",
+  "options": {
+   "back_button": true,
+   "save_and_continue": false,
+   "progress_bar": "None",
+   "anonymize": false,
+   "next_button": "التالي",
+   "previous_button": "السابق"
+  }
+ },
+ "embedded_data": [
+  "pid",
+  "Arm"
+ ],
+ "notes": [
+  "Synthetic example. The Arabic text was machine-written to exercise right-to-left output and has not been reviewed by a native speaker. It is not a validated instrument.",
+  "Placeholders are written in Arabic inside double square brackets so that the participant text does not mix scripts."
+ ],
+ "blocks": [
+  {
+   "id": "intro",
+   "label": "Consent and age",
+   "items": [
+    {
+     "type": "text",
+     "tag": "info",
+     "text": [
+      "معلومات عن الدراسة",
+      "تسألك هذه الدراسة عن استخدامك اليومي للأجهزة الرقمية. تستغرق المشاركة حوالي [[المدة بالدقائق]] دقائق.",
+      "المشاركة طوعية، ويمكنك التوقف في أي وقت."
+     ]
+    },
+    {
+     "type": "single",
+     "tag": "consent",
+     "required": true,
+     "text": "هل توافق على المشاركة؟",
+     "choices": [
+      "أوافق",
+      "لا أوافق"
+     ]
+    },
+    {
+     "page_break": true
+    },
+    {
+     "type": "single",
+     "tag": "adult",
+     "required": true,
+     "text": "هل عمرك 18 سنة أو أكثر؟",
+     "choices": [
+      "نعم",
+      "لا"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "screen",
+   "label": "Devices",
+   "items": [
+    {
+     "type": "multi",
+     "tag": "devices",
+     "required": true,
+     "text": "ما الأجهزة التي تستخدمها يوميًا؟ اختر كل ما ينطبق.",
+     "choices": [
+      "هاتف ذكي",
+      "حاسوب محمول",
+      "جهاز لوحي",
+      {
+       "text": "غير ذلك (يرجى التحديد)",
+       "other_text": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "label": "Screen time",
+   "items": [
+    {
+     "type": "sliders",
+     "tag": "screen_hours",
+     "required": true,
+     "text": "كم ساعة تقريبًا تقضي أمام الشاشات في يوم عادي؟",
+     "anchors": [
+      "0 ساعات",
+      "16 ساعة"
+     ],
+     "min": 0,
+     "max": 16
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "label": "Habits",
+   "items": [
+    {
+     "type": "matrix",
+     "tag": "habits",
+     "required": true,
+     "text": "إلى أي حد توافق على العبارات التالية؟",
+     "items": [
+      "أستخدم هاتفي قبل النوم.",
+      "أتحقق من الرسائل فور الاستيقاظ.",
+      "أشعر بالراحة عندما أبتعد عن الشاشات."
+     ],
+     "scale": [
+      "لا أوافق بشدة",
+      "لا أوافق",
+      "محايد",
+      "أوافق",
+      "أوافق بشدة"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "label": "Apps",
+   "items": [
+    {
+     "type": "short_text",
+     "tag": "app_count",
+     "required": true,
+     "text": "كم عدد التطبيقات المثبتة على هاتفك تقريبًا؟",
+     "validation": {
+      "number": {
+       "min": 0,
+       "max": 500
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "followup",
+   "label": "Follow-up (arm B, phone users)",
+   "items": [
+    {
+     "type": "essay",
+     "tag": "phone_day",
+     "text": "صف يومًا عاديًا تستخدم فيه هاتفك الذكي."
+    },
+    {
+     "type": "timer",
+     "tag": "phone_day_timer"
+    }
+   ]
+  },
+  {
+   "id": "thanks",
+   "label": "Thanks",
+   "items": [
+    {
+     "type": "text",
+     "tag": "thanks",
+     "text": [
+      "شكرًا لمشاركتك.",
+      "للاستفسار: [[بيانات الاتصال]]"
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "set": {
+    "pid": null,
+    "Arm": null
+   }
+  },
+  {
+   "block": "intro"
+  },
+  {
+   "if": {
+    "any": [
+     {
+      "question": "consent",
+      "choice": 2
+     },
+     {
+      "question": "adult",
+      "choice": 2
+     }
+    ]
+   },
+   "then": [
+    {
+     "end": "default"
+    }
+   ],
+   "description": "End without consent or under 18"
+  },
+  {
+   "block": "screen"
+  },
+  {
+   "randomize": [
+    {
+     "set": {
+      "Arm": "A"
+     }
+    },
+    {
+     "set": {
+      "Arm": "B"
+     }
+    }
+   ],
+   "subset": 1,
+   "even": true
+  },
+  {
+   "group": [
+    {
+     "randomize": [
+      {
+       "block": "m1"
+      },
+      {
+       "block": "m2"
+      },
+      {
+       "block": "m3"
+      }
+     ],
+     "subset": 3,
+     "even": true
+    }
+   ],
+   "description": "Measures in random order"
+  },
+  {
+   "if": {
+    "all": [
+     {
+      "field": "Arm",
+      "equals": "B"
+     },
+     {
+      "question": "devices",
+      "choice": 1
+     }
+    ]
+   },
+   "then": [
+    {
+     "block": "followup"
+    }
+   ],
+   "description": "Arm B and uses a smartphone"
+  },
+  {
+   "block": "thanks"
+  },
+  {
+   "end": "default"
+  }
+ ]
+}

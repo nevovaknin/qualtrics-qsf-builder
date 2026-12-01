@@ -1,0 +1,112 @@
+{
+  "spec_version": 1,
+  "survey": {
+    "name": "Example study (synthetic, English)",
+    "language": "EN",
+    "options": {
+      "back_button": false,
+      "save_and_continue": true,
+      "progress_bar": "Text",
+      "anonymize": true,
+      "next_button": "Next",
+      "partial_data": "+1 week"
+    }
+  },
+  "variants": {"names": ["neutral", "man", "woman"], "default": "neutral", "field_prefix": "op_"},
+  "embedded_data": ["pid", "Condition"],
+  "notes": [
+    "Synthetic example. All text is invented to exercise the builder; it is not a validated instrument.",
+    "Text variants: the person the participant thinks about is referred to as 'them' until the participant says whether this person is a man or a woman."
+  ],
+  "blocks": [
+    {"id": "consent", "label": "Consent", "items": [
+      {"type": "text", "tag": "consent_text", "format": "html", "text": [
+        "<b>Information about this study</b>",
+        "This study asks you to think about a person you know and to answer questions about them. It takes about [[TODO: duration]] minutes.",
+        "Participation is voluntary. You may stop at any time."
+      ]},
+      {"page_break": true},
+      {"type": "single", "tag": "consent", "text": "Do you agree to take part?", "required": true,
+       "choices": ["I agree", "I do not agree"]}
+    ]},
+    {"id": "reading", "label": "Reading check", "items": [
+      {"type": "single", "tag": "reading_check", "required": true,
+       "text": "Many people do not read instructions. To show that you read this, choose \"Purple\" below, whatever your favorite color is.\n\nWhat is your favorite color?",
+       "choices": ["Red", "Green", "Purple", {"text": "Another color", "other_text": true}]}
+    ]},
+    {"id": "person", "label": "The other person", "items": [
+      {"type": "short_text", "tag": "first_name", "required": true, "text": "What is your first name? It will be used in the next part of the study."},
+      {"page_break": true},
+      {"type": "single", "tag": "person_gender", "required": true,
+       "text": "Think of a coworker you know well. Is this person a man or a woman?",
+       "choices": ["A man", "A woman", "Neither, or I prefer not to say"]}
+    ]},
+    {"id": "writeA", "label": "Writing: first person", "items": [
+      {"type": "essay", "tag": "write_first", "required": true,
+       "text": {"neutral": "Describe your last conversation with them. Write in the first person (\"I\", \"me\").",
+                "man":     "Describe your last conversation with him. Write in the first person (\"I\", \"me\").",
+                "woman":   "Describe your last conversation with her. Write in the first person (\"I\", \"me\")."}},
+      {"type": "timer", "tag": "write_first_timer"}
+    ]},
+    {"id": "writeB", "label": "Writing: own name", "items": [
+      {"type": "essay", "tag": "write_name", "required": true,
+       "text": {"neutral": "Describe your last conversation with them. Write about yourself by name: {{answer:first_name}}.",
+                "man":     "Describe your last conversation with him. Write about yourself by name: {{answer:first_name}}.",
+                "woman":   "Describe your last conversation with her. Write about yourself by name: {{answer:first_name}}."}},
+      {"type": "timer", "tag": "write_name_timer"}
+    ]},
+    {"id": "ratings", "label": "Ratings", "items": [
+      {"type": "sliders", "tag": "ratings", "required": true,
+       "text": {"neutral": "Move each slider to show how much you agree. This coworker:",
+                "man":     "Move each slider to show how much you agree. This coworker:",
+                "woman":   "Move each slider to show how much you agree. This coworker:"},
+       "items": [
+         {"neutral": "is easy to talk to.", "man": "is easy to talk to.", "woman": "is easy to talk to."},
+         {"neutral": "cares about my opinion.", "man": "cares about my opinion.", "woman": "cares about my opinion."},
+         {"neutral": "would help me if I asked them.", "man": "would help me if I asked him.", "woman": "would help me if I asked her."}
+       ],
+       "anchors": ["0 = not at all", "100 = completely"], "min": 0, "max": 100}
+    ]},
+    {"id": "check", "label": "Perspective check", "items": [
+      {"type": "matrix", "tag": "perspective", "required": true,
+       "text": "While writing, how much did you:",
+       "items": ["think about the situation from the outside", "focus on your own feelings", "imagine the other person's view", "lose track of time"],
+       "scale": ["Not at all", "A little", "Somewhat", "A lot", "Very much"],
+       "values": [0, 1, 2, 3, 4]}
+    ]},
+    {"id": "demog", "label": "Demographics", "items": [
+      {"type": "short_text", "tag": "age", "required": true, "text": "How old are you (in years)?",
+       "validation": {"number": {"min": 18, "max": 99}}},
+      {"page_break": true},
+      {"type": "single", "tag": "gender", "required": true, "text": "What is your gender?",
+       "choices": ["Woman", "Man", {"text": "Another gender (please specify)", "other_text": true}, "Prefer not to say"]},
+      {"page_break": true},
+      {"type": "multi", "tag": "languages", "text": "Which languages do you speak at home? Choose all that apply.",
+       "choices": ["English", "Spanish", "French", {"text": "Other (please specify)", "other_text": true}]}
+    ]},
+    {"id": "debrief", "label": "Debrief", "items": [
+      {"type": "text", "tag": "debrief", "text": [
+        "Thank you for taking part.",
+        "This study tested whether the way people write about another person changes how they see that person. If you have questions, contact [[TODO: contact details]]."
+      ]}
+    ]}
+  ],
+  "flow": [
+    {"set": {"pid": null, "Condition": null}},
+    {"block": "consent"},
+    {"if": {"question": "consent", "choice": "I do not agree"}, "then": [{"end": "default"}], "description": "End if no consent"},
+    {"block": "reading"},
+    {"if": {"question": "reading_check", "choice": 3, "op": "not_selected"}, "then": [{"end": "default"}], "description": "End if the reading check failed"},
+    {"block": "person"},
+    {"if": {"question": "person_gender", "choice": 1}, "then": [{"set_variant": "man"}], "description": "Refer to the coworker as a man"},
+    {"if": {"question": "person_gender", "choice": 2}, "then": [{"set_variant": "woman"}], "description": "Refer to the coworker as a woman"},
+    {"randomize": [{"set": {"Condition": "first_person"}}, {"set": {"Condition": "own_name"}}], "subset": 1, "even": true},
+    {"if": {"field": "Condition", "equals": "first_person"}, "then": [{"block": "writeA"}], "description": "Condition first_person"},
+    {"if": {"field": "Condition", "equals": "own_name"}, "then": [{"block": "writeB"}], "description": "Condition own_name"},
+    {"block": "ratings"},
+    {"block": "check"},
+    {"block": "demog"},
+    {"block": "debrief"},
+    {"end": {"redirect": "[[TODO: participant-pool completion URL]]?survey_code={{field:pid}}"}}
+  ]
+}

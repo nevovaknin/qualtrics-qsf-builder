@@ -1,0 +1,79 @@
+{
+ "spec_version": 1,
+ "survey": {
+  "name": "מחקר לדוגמה (סינתטי, עברית)",
+  "language": "HE",
+  "options": {"back_button": false, "progress_bar": "Text", "anonymize": true, "next_button": "המשך"}
+ },
+ "variants": {"names": ["male", "female"], "default": "male", "field_prefix": "pg_"},
+ "embedded_data": ["id", "Condition"],
+ "notes": [
+  "Synthetic example. The Hebrew text was written to show gendered address forms and is not a validated instrument.",
+  "Text before the address-form question uses slash forms, because the form is not known yet.",
+  "Rows of the mood questions differ by gender, so they get item_tags; otherwise the data file would show token codes as column names."
+ ],
+ "blocks": [
+  {"id": "consent", "label": "Consent", "items": [
+   {"type": "text", "tag": "consent_text", "text": [
+    "מידע על המחקר",
+    "במחקר זה נבקש ממך לכתוב על אירוע מהשבוע האחרון ולענות על כמה שאלות קצרות. ההשתתפות אורכת כ-[[משך המחקר בדקות]] דקות.",
+    "ההשתתפות בחירית ואפשר להפסיק בכל שלב."
+   ]},
+   {"type": "single", "tag": "consent", "required": true, "text": "האם את/ה מסכים/ה להשתתף?",
+    "choices": ["אני מסכים/ה", "אני לא מסכים/ה"]}
+  ]},
+  {"id": "address", "label": "Address form", "items": [
+   {"type": "single", "tag": "address_form", "required": true, "text": "איך לפנות אליך?",
+    "choices": ["בלשון זכר", "בלשון נקבה"]}
+  ]},
+  {"id": "moodpre", "label": "Mood before", "items": [
+   {"type": "matrix", "tag": "mood_pre", "required": true,
+    "text": {"male": "באיזו מידה אתה מרגיש כרגע:", "female": "באיזו מידה את מרגישה כרגע:"},
+    "items": [{"male": "שמח", "female": "שמחה"}, {"male": "רגוע", "female": "רגועה"}, {"male": "לחוץ", "female": "לחוצה"}],
+    "item_tags": ["pre_happy", "pre_calm", "pre_stressed"],
+    "scale": ["בכלל לא", "מעט", "במידה בינונית", "הרבה", "מאוד"]}
+  ]},
+  {"id": "writefeel", "label": "Writing: feelings", "items": [
+   {"type": "essay", "tag": "write_feel", "required": true,
+    "text": {"male": "כתוב על אירוע שקרה לך השבוע. תאר מה הרגשת.", "female": "כתבי על אירוע שקרה לך השבוע. תארי מה הרגשת."}},
+   {"type": "timer", "tag": "write_feel_timer", "min_seconds": 120}
+  ]},
+  {"id": "writeday", "label": "Writing: control", "items": [
+   {"type": "essay", "tag": "write_day", "required": true,
+    "text": {"male": "כתוב מה עשית אתמול מהבוקר עד הערב.", "female": "כתבי מה עשית אתמול מהבוקר עד הערב."}},
+   {"type": "timer", "tag": "write_day_timer", "min_seconds": 120}
+  ]},
+  {"id": "moodpost", "label": "Mood after", "items": [
+   {"type": "matrix", "tag": "mood_post", "required": true,
+    "text": {"male": "באיזו מידה אתה מרגיש כרגע:", "female": "באיזו מידה את מרגישה כרגע:"},
+    "items": [{"male": "שמח", "female": "שמחה"}, {"male": "רגוע", "female": "רגועה"}, {"male": "לחוץ", "female": "לחוצה"}],
+    "item_tags": ["post_happy", "post_calm", "post_stressed"],
+    "scale": ["בכלל לא", "מעט", "במידה בינונית", "הרבה", "מאוד"]}
+  ]},
+  {"id": "demog", "label": "Demographics", "items": [
+   {"type": "short_text", "tag": "age", "required": true, "text": {"male": "בן כמה אתה?", "female": "בת כמה את?"},
+    "validation": {"number": {"min": 18, "max": 99, "decimals": 0}}},
+   {"type": "single", "tag": "study_year", "required": true,
+    "text": {"male": "באיזו שנת לימודים אתה?", "female": "באיזו שנת לימודים את?"},
+    "choices": ["א", "ב", "ג", "ד"]}
+  ]},
+  {"id": "debrief", "label": "Debrief", "items": [
+   {"type": "text", "tag": "debrief", "text": ["תודה רבה על ההשתתפות.", "[[הסבר על מטרת המחקר]]"]}
+  ]}
+ ],
+ "flow": [
+  {"set": {"id": null, "Condition": null}},
+  {"block": "consent"},
+  {"if": {"question": "consent", "choice": 2}, "then": [{"end": "default"}], "description": "End without consent"},
+  {"block": "address"},
+  {"if": {"question": "address_form", "choice": 2}, "then": [{"set_variant": "female"}], "description": "Feminine forms"},
+  {"block": "moodpre"},
+  {"randomize": [{"set": {"Condition": "feelings"}}, {"set": {"Condition": "control"}}], "subset": 1, "even": true},
+  {"if": {"field": "Condition", "equals": "feelings"}, "then": [{"block": "writefeel"}], "description": "Condition feelings"},
+  {"if": {"field": "Condition", "equals": "control"}, "then": [{"block": "writeday"}], "description": "Condition control"},
+  {"block": "moodpost"},
+  {"block": "demog"},
+  {"block": "debrief"},
+  {"end": {"redirect": "[[קישור הזיכוי בסונה]]?survey_code={{field:id}}"}}
+ ]
+}
