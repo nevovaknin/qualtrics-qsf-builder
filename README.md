@@ -1,5 +1,7 @@
 # qualtrics-qsf-builder
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728165.svg)](https://doi.org/10.5281/zenodo.24728165)
+
 Building a long survey by hand in the Qualtrics editor is slow and easy to get wrong,
 especially when the study has conditions, exits, piped text or gendered wording. This
 repo is a Claude skill that does the tedious part. You give it your study material (a
@@ -103,4 +105,6 @@ fresh from Qualtrics. Use your own export when you can.
 ## License and citation
 
 MIT, see `LICENSE`. If the tool helped your research, please cite it: GitHub's "Cite this
-repository" button uses `CITATION.cff`.
+repository" button uses `CITATION.cff`, or cite the Zenodo record
+[10.5281/zenodo.24728165](https://doi.org/10.5281/zenodo.24728165), which always points to
+the latest version.

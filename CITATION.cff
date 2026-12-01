@@ -7,6 +7,9 @@ authors:
     given-names: "Nevo"
 license: MIT
 version: "0.1.0"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24728165"
+repository-code: "https://github.com/nevovaknin/qualtrics-qsf-builder"
 abstract: >-
   A Claude skill and a set of Python scripts that turn a study protocol, methods
   section or list of measures into a Qualtrics survey file (.qsf), by copying the
